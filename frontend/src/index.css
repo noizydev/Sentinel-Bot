@@ -1,0 +1,166 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #07090F;
+  --card: #0C1018;
+  --hover: #111826;
+  --border: rgba(255, 255, 255, 0.06);
+  --cyan: #38BDF8;
+  --cyan-dim: rgba(56, 189, 248, 0.12);
+  --success: #34D399;
+  --warning: #FBBF24;
+  --danger: #F87171;
+  --muted: #3F4D63;
+  --text: #CBD5E1;
+  --text-dim: #475569;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  padding: 0;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--muted); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--cyan); }
+
+/* Sentinel card style */
+.s-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.s-card:hover {
+  border-color: rgba(56, 189, 248, 0.2);
+}
+
+/* Grid background */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Status pulse */
+.pulse-green::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  animation: pulseRing 2s ease-out infinite;
+  background: var(--success);
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+/* Glow button */
+.glow-btn {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+.glow-btn:hover {
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.4), 0 0 40px rgba(56, 189, 248, 0.1);
+}
+.glow-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.08) 100%);
+  pointer-events: none;
+}
+
+/* Scanline effect on card */
+.scanlines {
+  position: relative;
+}
+.scanlines::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.08) 2px,
+    rgba(0, 0, 0, 0.08) 4px
+  );
+  pointer-events: none;
+  border-radius: inherit;
+  z-index: 1;
+}
+
+/* Fade-up animation utility */
+.animate-fade-up {
+  animation: fadeUp 0.4s ease forwards;
+}
+.animate-fade-up-delay-1 { animation: fadeUp 0.4s 0.1s ease both; }
+.animate-fade-up-delay-2 { animation: fadeUp 0.4s 0.2s ease both; }
+.animate-fade-up-delay-3 { animation: fadeUp 0.4s 0.3s ease both; }
+.animate-fade-up-delay-4 { animation: fadeUp 0.4s 0.4s ease both; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Threat ring animation */
+@keyframes threatRotate {
+  to { stroke-dashoffset: -251; }
+}
+
+/* Input styles */
+.s-input {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 8px 12px;
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  outline: none;
+  transition: border-color 0.2s ease;
+  width: 100%;
+}
+.s-input:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.1);
+}
+.s-input::placeholder { color: var(--text-dim); }
+
+/* Tag chip */
+.s-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.s-tag-danger { background: rgba(248, 113, 113, 0.15); color: #F87171; }
+.s-tag-warning { background: rgba(251, 191, 36, 0.15); color: #FBBF24; }
+.s-tag-info { background: rgba(56, 189, 248, 0.15); color: #38BDF8; }
+.s-tag-success { background: rgba(52, 211, 153, 0.15); color: #34D399; }
