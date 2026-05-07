@@ -29,6 +29,7 @@ id/gobot/sentinel/model/violation/Medium.class
 id/gobot/sentinel/repository/ServerRepository.class
 id/gobot/sentinel/payment/BaseServerSubsPayment.class
 id/gobot/sentinel/interfaces/ServerManagementInterface.class
+id/gobot/sentinel/model/DiscordGuildResponse.class
 id/gobot/sentinel/model/server/ServerNonSubscribe.class
 id/gobot/sentinel/model/DiscordUserResponse.class
 id/gobot/sentinel/socket/DiscordSocket.class

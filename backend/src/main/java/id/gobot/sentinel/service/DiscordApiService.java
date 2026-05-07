@@ -1,5 +1,6 @@
 package id.gobot.sentinel.service;
 
+import id.gobot.sentinel.model.DiscordGuildResponse;
 import id.gobot.sentinel.model.DiscordUserResponse;
 import id.gobot.sentinel.model.Token;
 import org.springframework.beans.factory.annotation.Value;
@@ -51,6 +52,17 @@ public class DiscordApiService {
             HttpMethod.GET,
             new HttpEntity<>(headers),
             DiscordUserResponse.class);
+        return Objects.requireNonNull(resp.getBody());
+    }
+
+    public DiscordGuildResponse[] getUserGuilds(String accessToken) {
+        HttpHeaders headers = new HttpHeaders();
+        headers.setBearerAuth(accessToken);
+        ResponseEntity<DiscordGuildResponse[]> resp = restTemplate.exchange(
+            discordBaseUrl + "/users/@me/guilds",
+            HttpMethod.GET,
+            new HttpEntity<>(headers),
+            DiscordGuildResponse[].class);
         return Objects.requireNonNull(resp.getBody());
     }
 

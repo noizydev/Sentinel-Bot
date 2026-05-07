@@ -9,7 +9,7 @@ export function useServers() {
 
   useEffect(() => {
     serverService.getServers()
-      .then(setServers)
+      .then(data => setServers(Array.isArray(data) ? data : []))
       .catch(e => setError(e.message))
       .finally(() => setLoading(false))
   }, [])

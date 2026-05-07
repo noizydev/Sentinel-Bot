@@ -3,7 +3,10 @@ import type { ServerResponse, SubscriptionResponse } from '../types/server'
 
 export const serverService = {
   getServers: () =>
-    api.get<{ data: ServerResponse[] }>('/servers').then(r => r.data.data),
+    api.get<{ data: ServerResponse[] }>('/servers/list').then(r => {
+      const data = r.data.data
+      return Array.isArray(data) ? data : []
+    }),
   subscribe: (serverId: string) =>
     api.post<{ data: SubscriptionResponse }>(`/servers/${serverId}/subscribe`).then(r => r.data.data),
   getSubscription: (serverId: string) =>

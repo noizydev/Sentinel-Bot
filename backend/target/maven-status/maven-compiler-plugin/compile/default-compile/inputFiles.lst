@@ -53,6 +53,7 @@
 /home/noizydev/Sentinel-Bot/backend/src/main/java/id/gobot/sentinel/dto/request/WhitelistUpdateRequest.java
 /home/noizydev/Sentinel-Bot/backend/src/main/java/id/gobot/sentinel/exception/UnauthorizedServerAccessException.java
 /home/noizydev/Sentinel-Bot/backend/src/main/java/id/gobot/sentinel/repository/FilterConfigRepository.java
+/home/noizydev/Sentinel-Bot/backend/src/main/java/id/gobot/sentinel/model/DiscordGuildResponse.java
 /home/noizydev/Sentinel-Bot/backend/src/main/java/id/gobot/sentinel/interfaces/ServerDashboardInterface.java
 /home/noizydev/Sentinel-Bot/backend/src/main/java/id/gobot/sentinel/socket/BaseSocket.java
 /home/noizydev/Sentinel-Bot/backend/src/main/java/id/gobot/sentinel/controller/dashboard/SubsDashboard.java
