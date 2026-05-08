@@ -17,8 +17,23 @@ export function SettingsPage() {
   const [saved, setSaved] = useState(false)
 
   useEffect(() => {
-    // Load current config — errors are silent (fresh config is fine)
-    serverService.getBadwords(serverId!).catch(() => {})
+    serverService.getBadwords(serverId!)
+      .then((data: any) => {
+        try {
+          const words = JSON.parse(data?.badwords ?? '[]')
+          if (Array.isArray(words)) setBadwords(words)
+        } catch (_) {}
+      })
+      .catch(() => {})
+
+    serverService.getWhitelist(serverId!)
+      .then((data: any) => {
+        try {
+          const users = JSON.parse(data?.whitelistUsers ?? '[]')
+          if (Array.isArray(users)) setWhitelistUsers(users)
+        } catch (_) {}
+      })
+      .catch(() => {})
   }, [serverId])
 
   const addBadword = () => {
