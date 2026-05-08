@@ -13,6 +13,9 @@ const removeLocalCrossorigin = () => ({
 
 export default defineConfig({
   plugins: [react(), removeLocalCrossorigin()],
+  define: {
+    global: 'globalThis',
+  },
   server: {
     host: '0.0.0.0',
     port: 3000,

@@ -9,6 +9,12 @@ echo "║     SENTINEL BOT — Starting Up        ║"
 echo "╚═══════════════════════════════════════╝"
 echo ""
 
+# Kill anything already on ports 8080 and 3000
+echo "[0/3] Stopping existing processes on ports 8080 and 3000..."
+fuser -k 8080/tcp 2>/dev/null && echo "  Killed port 8080" || echo "  Port 8080 was free"
+fuser -k 3000/tcp 2>/dev/null && echo "  Killed port 3000" || echo "  Port 3000 was free"
+sleep 1
+
 # Ensure MySQL is running
 echo "[1/3] Checking MySQL..."
 if ! service mysql status > /dev/null 2>&1; then

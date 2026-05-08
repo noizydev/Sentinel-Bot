@@ -2,8 +2,8 @@ import api from './api'
 import type { ServerResponse, SubscriptionResponse } from '../types/server'
 
 export const serverService = {
-  getServers: () =>
-    api.get<{ data: ServerResponse[] }>('/servers/list').then(r => {
+  getServers: (signal?: AbortSignal) =>
+    api.get<{ data: ServerResponse[] }>('/servers/list', { signal }).then(r => {
       const data = r.data.data
       return Array.isArray(data) ? data : []
     }),

@@ -5,3 +5,9 @@ frontend/dist/
 bot/dist/
 .env
 *.env
+
+# Project documents (local only)
+Alur_Bisnis_Sentinel_Bot.pdf
+Rubric_Grade.xlsx
+SentinelBot.svg
+*:Zone.Identifier

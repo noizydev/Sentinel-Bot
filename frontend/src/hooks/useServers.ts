@@ -8,10 +8,19 @@ export function useServers() {
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
-    serverService.getServers()
-      .then(data => setServers(Array.isArray(data) ? data : []))
-      .catch(e => setError(e.message))
-      .finally(() => setLoading(false))
+    const controller = new AbortController()
+    serverService.getServers(controller.signal)
+      .then(data => {
+        if (!controller.signal.aborted)
+          setServers(Array.isArray(data) ? data : [])
+      })
+      .catch(e => {
+        if (!controller.signal.aborted) setError(e.message)
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false)
+      })
+    return () => controller.abort()
   }, [])
 
   const subscribe = async (serverId: string) => {
